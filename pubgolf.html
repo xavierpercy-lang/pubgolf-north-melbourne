@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Pub Golf · North Melbourne</title>
+<style>
+:root {
+  --g:    #00e676;
+  --g2:   #69f0ae;
+  --gold: #ffc107;
+  --red:  #ff5252;
+  --blue: #40c4ff;
+  --bg:   #060e06;
+  --s1:   rgba(255,255,255,0.04);
+  --s2:   rgba(255,255,255,0.07);
+  --b1:   rgba(255,255,255,0.06);
+  --b2:   rgba(0,230,118,0.2);
+  --t1:   #ffffff;
+  --t2:   #8a9e8a;
+  --t3:   #3d533d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overscroll-behavior: none; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--t1);
+  min-height: 100dvh;
+}
+
+/* ─── SCREENS ───────────────────────────────── */
+.screen { display: none; min-height: 100dvh; flex-direction: column; }
+.screen.active { display: flex; }
+
+/* ─── SETUP ─────────────────────────────────── */
+#setup { overflow-y: auto; padding: 0 0 40px; }
+
+.setup-hero {
+  padding: 56px 24px 32px;
+  text-align: center;
+  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0,230,118,0.08) 0%, transparent 70%);
+}
+.hero-icon { font-size: 56px; display: block; margin-bottom: 16px; filter: drop-shadow(0 0 24px rgba(0,230,118,0.5)); }
+.hero-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #fff 20%, var(--g) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub { color: var(--t2); font-size: 0.82rem; margin-top: 6px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+
+.setup-section { padding: 0 20px; margin-bottom: 28px; }
+.sec-label {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--g);
+  margin-bottom: 12px;
+  padding-left: 2px;
+}
+
+/* Player list */
+.player-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--b1);
+}
+.player-row:first-child { border-top: 1px solid var(--b1); }
+.p-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--s2);
+  border: 1px solid var(--b1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.p-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--t1);
+  font-size: 1rem;
+  font-weight: 600;
+  outline: none;
+}
+.p-input::placeholder { color: var(--t3); font-weight: 400; }
+.btn-del {
+  width: 30px; height: 30px;
+  background: rgba(255,82,82,0.08);
+  border: 1px solid rgba(255,82,82,0.15);
+  color: var(--red);
+  border-radius: 50%;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.btn-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: var(--g);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 14px 2px;
+  letter-spacing: 0.02em;
+}
+
+/* Course list */
+.course-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--b1);
+}
+.course-row:first-child { border-top: 1px solid var(--b1); }
+.cr-num {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--s2);
+  border: 1px solid var(--b1);
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  color: var(--g);
+}
+.cr-num.is-jug { background: rgba(255,193,7,0.08); border-color: rgba(255,193,7,0.2); color: var(--gold); }
+.cr-info { flex: 1; min-width: 0; }
+.cr-name { font-size: 0.88rem; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cr-drink { font-size: 0.75rem; color: var(--g); margin-top: 3px; font-weight: 500; }
+.cr-addr { font-size: 0.68rem; color: var(--t2); margin-top: 2px; }
+.cr-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+.price-tag {
+  background: rgba(0,230,118,0.08);
+  border: 1px solid rgba(0,230,118,0.15);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--g);
+  letter-spacing: 0.02em;
+}
+.par-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--t2);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.badge {
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.badge-hh  { background: rgba(255,193,7,0.1); border: 1px solid rgba(255,193,7,0.2); color: var(--gold); }
+.badge-jug { background: rgba(255,193,7,0.08); border: 1px solid rgba(255,193,7,0.18); color: var(--gold); }
+
+/* CTA */
+.cta-btn {
+  display: block;
+  margin: 0 20px;
+  background: var(--g);
+  color: #000;
+  border: none;
+  border-radius: 16px;
+  padding: 18px;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  width: calc(100% - 40px);
+  box-shadow: 0 8px 32px rgba(0,230,118,0.25), 0 0 0 1px rgba(0,230,118,0.1);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.cta-btn:active { transform: scale(0.97); box-shadow: 0 4px 16px rgba(0,230,118,0.15); }
+
+/* ─── HEADER ─────────────────────────────── */
+.header {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(6,14,6,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--b1);
+  position: sticky; top: 0; z-index: 50;
+}
+.hdr-left { flex: 1 }
+.hdr-pub { font-size: 0.95rem; font-weight: 800; line-height: 1.2; }
+.hdr-sub { font-size: 0.65rem; color: var(--t2); margin-top: 2px; letter-spacing: 0.06em; text-transform: uppercase; }
+.hole-pill {
+  background: var(--g);
+  color: #000;
+  border-radius: 20px;
+  padding: 5px 13px;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 2px;
+  background: var(--s2);
+  position: relative;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--g), var(--g2));
+  transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 0 8px rgba(0,230,118,0.6);
+}
+
+/* ─── BOTTOM NAV ─────────────────────────── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(6,14,6,0.96);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--b1);
+  display: flex;
+  z-index: 50;
+  padding-bottom: env(safe-area-inset-bottom, 4px);
+}
+.bnav {
+  flex: 1;
+  padding: 10px 8px 8px;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--t3);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.15s;
+}
+.bnav .bi { font-size: 1.2rem; display: block; margin-bottom: 3px; }
+.bnav.active { color: var(--g); }
+
+.scrollable { overflow-y: auto; flex: 1; padding-bottom: 76px; }
+
+/* ─── HOLE NAV ───────────────────────────── */
+.hole-nav {
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hnav-arrow {
+  width: 38px; height: 38px;
+  background: var(--s1);
+  border: 1px solid var(--b1);
+  border-radius: 10px;
+  color: var(--t1);
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.1s;
+}
+.hnav-arrow:active { background: var(--s2); }
+.hnav-arrow:disabled { opacity: 0.2; cursor: default; }
+.hnav-center { flex: 1; text-align: center; }
+.hnav-lbl { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t2); }
+.hnav-name { font-weight: 800; font-size: 0.9rem; margin-top: 2px; }
+
+/* ─── BANNERS ────────────────────────────── */
+.banner {
+  margin: 0 20px 10px;
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.banner-hh {
+  background: linear-gradient(135deg, rgba(255,193,7,0.08), rgba(255,152,0,0.04));
+  border: 1px solid rgba(255,193,7,0.2);
+}
+.banner-jug {
+  background: linear-gradient(135deg, rgba(255,193,7,0.06), rgba(255,82,82,0.04));
+  border: 1px solid rgba(255,193,7,0.18);
+}
+.banner-icon { font-size: 1.4rem; flex-shrink: 0; }
+.banner-text .bt-title { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.04em; color: var(--gold); }
+.banner-text .bt-sub { font-size: 0.7rem; color: rgba(255,193,7,0.5); margin-top: 2px; }
+
+/* ─── HOLE CARD ──────────────────────────── */
+.hole-card {
+  margin: 0 20px 12px;
+  background: var(--s1);
+  border: 1px solid var(--b1);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.hc-top {
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 1px solid var(--b1);
+  background: linear-gradient(135deg, rgba(0,230,118,0.04) 0%, transparent 60%);
+}
+.hc-badge {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: rgba(0,230,118,0.1);
+  border: 1px solid rgba(0,230,118,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--g);
+  flex-shrink: 0;
+}
+.hc-badge.is-jug { background: rgba(255,193,7,0.1); border-color: rgba(255,193,7,0.2); color: var(--gold); }
+.hc-info { flex: 1; }
+.hc-pub { font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
+.hc-addr { font-size: 0.68rem; color: #6080c0; margin-top: 4px; }
+.hc-drink {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--g);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hc-price {
+  background: rgba(0,230,118,0.1);
+  border: 1px solid rgba(0,230,118,0.2);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--g);
+}
+.hc-note { font-size: 0.68rem; color: var(--t2); margin-top: 6px; font-style: italic; }
+.par-display { text-align: center; flex-shrink: 0; }
+.pd-lbl { font-size: 0.55rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t2); }
+.pd-num {
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--g);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-shadow: 0 0 24px rgba(0,230,118,0.4);
+}
+.pd-num.is-jug { color: var(--gold); text-shadow: 0 0 24px rgba(255,193,7,0.4); }
+.pd-sub { font-size: 0.58rem; color: var(--t2); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+
+/* ─── SCORE ROWS ─────────────────────────── */
+.scores-wrap { padding: 4px 0 0; }
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  transition: background 0.1s;
+}
+.score-row:last-child { border-bottom: none; }
+.sr-avi { font-size: 1.2rem; flex-shrink: 0; width: 28px; text-align: center; }
+.sr-name { flex: 1; font-weight: 700; font-size: 0.88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sr-ctrl { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.sip-btn {
+  width: 46px; height: 46px;
+  background: var(--s2);
+  border: 1px solid var(--b1);
+  border-radius: 50%;
+  color: var(--t1);
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.08s, transform 0.08s;
+  user-select: none;
+  flex-shrink: 0;
+}
+.sip-btn:active { background: rgba(0,230,118,0.1); transform: scale(0.88); }
+.sip-num {
+  min-width: 46px;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+.sip-num.empty { color: var(--t3); font-size: 1.1rem; font-weight: 400; }
+.vs-chip {
+  min-width: 42px;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 900;
+  border-radius: 8px;
+  padding: 5px 4px;
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
+}
+.vc-eagle  { background: rgba(64,196,255,0.12); color: var(--blue); }
+.vc-birdie { background: rgba(0,230,118,0.12);  color: var(--g); }
+.vc-par    { background: rgba(255,193,7,0.1);   color: var(--gold); }
+.vc-bogey  { background: rgba(255,152,0,0.1);   color: #ff9800; }
+.vc-double { background: rgba(255,82,82,0.1);   color: var(--red); }
+
+/* ─── NAV BUTTONS ────────────────────────── */
+.nav-btns { padding: 0 20px 12px; display: flex; gap: 10px; }
+.btn-outline {
+  flex: 1;
+  background: var(--s1);
+  border: 1px solid var(--b1);
+  color: var(--t1);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.btn-outline:active { background: var(--s2); }
+.btn-main {
+  flex: 2;
+  background: var(--g);
+  color: #000;
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 0.88rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.btn-main:active { transform: scale(0.97); }
+
+/* ─── SCORECARD ──────────────────────────── */
+.sc-outer {
+  margin: 12px 20px 20px;
+  background: var(--s1);
+  border: 1px solid var(--b1);
+  border-radius: 18px;
+  overflow-x: auto;
+}
+.sc-outer table { border-collapse: collapse; font-size: 0.72rem; }
+.sc-outer th {
+  background: rgba(255,255,255,0.03);
+  padding: 10px 7px;
+  text-align: center;
+  color: var(--t2);
+  font-weight: 800;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.sc-outer th:first-child { text-align: left; padding-left: 16px; min-width: 80px; }
+.sc-outer td { padding: 9px 7px; text-align: center; border-top: 1px solid rgba(255,255,255,0.03); }
+.sc-outer td:first-child { text-align: left; padding-left: 16px; color: var(--t1); font-size: 0.72rem; white-space: nowrap; font-weight: 600; }
+.sc-outer .par-row td { color: var(--g); font-weight: 800; }
+.c-under { color: var(--g);   font-weight: 700; }
+.c-over  { color: var(--red); font-weight: 700; }
+.c-par   { color: var(--gold); font-weight: 700; }
+.c-empty { color: var(--t3); }
+.c-total { color: #fff; font-weight: 900; font-size: 0.88rem; }
+
+/* ─── LEADERBOARD ────────────────────────── */
+.lb-wrap { padding: 10px 20px; }
+.lb-card {
+  background: var(--s1);
+  border: 1px solid var(--b1);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: transform 0.1s;
+}
+.lb-card.lead {
+  background: linear-gradient(135deg, rgba(255,193,7,0.06), rgba(255,193,7,0.02));
+  border-color: rgba(255,193,7,0.25);
+  box-shadow: 0 0 0 1px rgba(255,193,7,0.08), 0 8px 32px rgba(0,0,0,0.3);
+}
+.lb-rank { font-size: 1.3rem; width: 28px; text-align: center; flex-shrink: 0; }
+.lb-avi { font-size: 1.3rem; flex-shrink: 0; }
+.lb-info { flex: 1; min-width: 0; }
+.lb-name { font-weight: 800; font-size: 0.95rem; }
+.lb-meta { font-size: 0.68rem; color: var(--t2); margin-top: 3px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.spend-chip {
+  background: rgba(0,230,118,0.06);
+  border: 1px solid rgba(0,230,118,0.1);
+  border-radius: 10px;
+  padding: 2px 7px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--g);
+}
+.lb-right { text-align: right; flex-shrink: 0; }
+.lb-num { font-size: 2rem; font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+.lb-unit { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t2); margin-top: 2px; }
+
+.win-card {
+  margin: 0 20px 24px;
+  background: linear-gradient(135deg, rgba(0,230,118,0.06), rgba(0,230,118,0.02));
+  border: 1px solid rgba(0,230,118,0.2);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(0,230,118,0.08);
+}
+.win-title { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--g); }
+.win-name { font-size: 1.6rem; font-weight: 900; margin-top: 10px; letter-spacing: -0.02em; }
+.win-score { font-size: 0.82rem; color: var(--g); margin-top: 6px; font-weight: 600; }
+.win-msg { font-size: 0.78rem; color: var(--t2); margin-top: 14px; }
+
+.hint { font-size: 0.68rem; color: var(--t2); text-align: center; padding: 12px 20px 0; }
+</style>
+</head>
+<body>
+
+<!-- ══ SETUP ══════════════════════════════════════ -->
+<div id="setup" class="screen active">
+  <div class="setup-hero">
+    <span class="hero-icon">⛳</span>
+    <div class="hero-title">PUB GOLF</div>
+    <div class="hero-sub">North Melbourne · 57 Tram Belt · Fewest sips wins</div>
+  </div>
+
+  <div class="setup-section">
+    <div class="sec-label">Players</div>
+    <div id="player-list"></div>
+    <button class="btn-add" onclick="addPlayer()">
+      <span style="font-size:1.1rem">＋</span> Add Player
+    </button>
+  </div>
+
+  <div class="setup-section">
+    <div class="sec-label">The Course — <span id="hole-count">9</span> holes</div>
+    <div id="course-preview"></div>
+    <div class="hint">Fewest sips on the mandatory drink wins · ⭐ Happy Hour · 🍺 Jug hole</div>
+  </div>
+
+  <div class="setup-section" style="margin-top:8px">
+    <button class="cta-btn" onclick="startGame()">Tee Off ⛳</button>
+  </div>
+</div>
+
+<!-- ══ MAIN ════════════════════════════════════════ -->
+<div id="main" class="screen">
+  <div class="header">
+    <div class="hdr-left">
+      <div class="hdr-pub" id="hdr-pub">Pub Golf</div>
+      <div class="hdr-sub">North Melbourne</div>
+    </div>
+    <div class="hole-pill" id="hole-pill">1 / 9</div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+
+  <div class="bottom-nav">
+    <button class="bnav active" id="bnav-play" onclick="showTab('play')">
+      <span class="bi">🍺</span>Play
+    </button>
+    <button class="bnav" id="bnav-card" onclick="showTab('card')">
+      <span class="bi">📋</span>Scorecard
+    </button>
+    <button class="bnav" id="bnav-lb" onclick="showTab('lb')">
+      <span class="bi">🏆</span>Standings
+    </button>
+  </div>
+
+  <!-- PLAY -->
+  <div id="tab-play" class="scrollable">
+    <div class="hole-nav">
+      <button class="hnav-arrow" id="btn-prev" onclick="changeHole(-1)">◀</button>
+      <div class="hnav-center">
+        <div class="hnav-lbl">Current Hole</div>
+        <div class="hnav-name" id="hnav-name"></div>
+      </div>
+      <button class="hnav-arrow" id="btn-next-nav" onclick="changeHole(1)">▶</button>
+    </div>
+
+    <div id="banner-area"></div>
+
+    <div class="hole-card">
+      <div class="hc-top">
+        <div class="hc-badge" id="hc-badge">1</div>
+        <div class="hc-info">
+          <div class="hc-pub" id="hc-pub"></div>
+          <div class="hc-addr" id="hc-addr"></div>
+          <div class="hc-drink">
+            <span id="hc-drink"></span>
+            <span class="hc-price" id="hc-price"></span>
+          </div>
+          <div class="hc-note" id="hc-note"></div>
+        </div>
+        <div class="par-display">
+          <div class="pd-lbl">Par</div>
+          <div class="pd-num" id="pd-num"></div>
+          <div class="pd-sub">sips</div>
+        </div>
+      </div>
+      <div class="scores-wrap" id="scores-area"></div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn-outline" onclick="changeHole(-1)">◀ Prev</button>
+      <button class="btn-main" onclick="changeHole(1)" id="btn-next2">Next ▶</button>
+    </div>
+  </div>
+
+  <!-- SCORECARD -->
+  <div id="tab-card" class="scrollable" style="display:none">
+    <div style="padding:16px 20px 4px">
+      <div class="sec-label" style="color:var(--t2)">Scorecard</div>
+    </div>
+    <div class="sc-outer"><table id="sc-table"></table></div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div id="tab-lb" class="scrollable" style="display:none">
+    <div style="padding:16px 20px 4px">
+      <div class="sec-label" style="color:var(--t2)">Standings</div>
+    </div>
+    <div class="lb-wrap" id="lb-list"></div>
+    <div id="win-area"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  COURSE
+// ═══════════════════════════════════════════════
+const HOLES = [
+  {
+    name: "Three Crowns Hotel",
+    addr: "183 Queensberry St, Carlton",
+    drink: "🍺 Pint of Carlton Draught",
+    price: 8,
+    par: 4,
+    happyHour: true,
+    hhTime: "4–6pm weekdays — $8 pints",
+    note: "Kick off with a bargain"
+  },
+  {
+    name: "Town Hall Hotel",
+    addr: "33 Errol St, North Melbourne",
+    drink: "🍺 Jug of house lager",
+    price: 22,
+    par: 7,
+    isJug: true,
+    happyHour: true,
+    hhTime: "4–7pm weekdays — happy hour jug",
+    note: "1140ml. Happy hour makes it bearable."
+  },
+  {
+    name: "The Errol",
+    addr: "51 Errol St, North Melbourne",
+    drink: "🍺 Pint of pale ale",
+    price: 13,
+    par: 4,
+    note: "Classic Errol St local"
+  },
+  {
+    name: "Royal Hotel",
+    addr: "68 Errol St, North Melbourne",
+    drink: "🥃 Double scotch & dry",
+    price: 14,
+    par: 2,
+    note: "Spirits hole — pace yourself"
+  },
+  {
+    name: "The Station Hotel",
+    addr: "176 Errol St, North Melbourne",
+    drink: "🍺 Pint of lager",
+    price: 12,
+    par: 4,
+    note: "Near North Melbourne station"
+  },
+  {
+    name: "Drunken Poet",
+    addr: "65 Peel St, North Melbourne",
+    drink: "🍺 Pint of Guinness",
+    price: 13,
+    par: 5,
+    note: "The iconic stop — thick stout separates the field"
+  },
+  {
+    name: "The Highlander Hotel",
+    addr: "Victoria St, North Melbourne",
+    drink: "🥃 House whisky neat",
+    price: 10,
+    par: 1,
+    note: "One sip. Don't be a coward."
+  },
+  {
+    name: "Victoria Hotel",
+    addr: "Victoria St, North Melbourne",
+    drink: "🍺 Pint of lager",
+    price: 12,
+    par: 4,
+    note: "Nearly there — keep it together"
+  },
+  {
+    name: "The 19th Hole",
+    addr: "Wherever you end up",
+    drink: "🥂 Double shot of tequila",
+    price: 16,
+    par: 1,
+    note: "Last hole. Down it."
+  }
+];
+
+// ═══════════════════════════════════════════════
+const EMOJIS = ["🦁","🐯","🦊","🐺","🐻","🦅","🐲","🦄","🎩"];
+let players = [], scores = {}, curHole = 0;
+
+function totalCourse() { return HOLES.reduce((s,h) => s + h.price, 0); }
+
+// ── SETUP ──────────────────────────────────────
+function renderSetup() {
+  document.getElementById('hole-count').textContent = HOLES.length;
+
+  document.getElementById('player-list').innerHTML = players.map((p,i) => `
+    <div class="player-row">
+      <div class="p-avatar">${EMOJIS[i]}</div>
+      <input class="p-input" type="text" placeholder="Player ${i+1}" value="${p}" oninput="players[${i}]=this.value">
+      ${players.length > 1 ? `<button class="btn-del" onclick="removePlayer(${i})">✕</button>` : ''}
+    </div>
+  `).join('');
+
+  document.getElementById('course-preview').innerHTML = HOLES.map((h,i) => `
+    <div class="course-row">
+      <div class="cr-num${h.isJug ? ' is-jug' : ''}">${i+1}</div>
+      <div class="cr-info">
+        <div class="cr-name">
+          ${h.name}
+          ${h.happyHour ? '<span class="badge badge-hh">⭐ HH</span>' : ''}
+          ${h.isJug     ? '<span class="badge badge-jug">Jug</span>' : ''}
+        </div>
+        <div class="cr-drink">${h.drink}</div>
+        <div class="cr-addr">${h.addr}</div>
+      </div>
+      <div class="cr-right">
+        <div class="price-tag">$${h.price}</div>
+        <div class="par-tag">Par ${h.par}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addPlayer() {
+  if (players.length >= 8) return;
+  players.push('');
+  renderSetup();
+  setTimeout(() => { const ins = document.querySelectorAll('.p-input'); ins[ins.length-1].focus(); }, 40);
+}
+function removePlayer(i) { players.splice(i,1); renderSetup(); }
+
+function startGame() {
+  const ins = document.querySelectorAll('.p-input');
+  players = Array.from(ins).map((el,i) => el.value.trim() || `Player ${i+1}`);
+  if (!players.length) return;
+  scores = {};
+  players.forEach((_,pi) => { scores[pi] = {}; HOLES.forEach((_,hi) => scores[pi][hi] = 0); });
+  curHole = 0;
+  document.getElementById('setup').classList.remove('active');
+  document.getElementById('main').classList.add('active');
+  renderPlay(); showTab('play');
+}
+
+// ── PLAY ───────────────────────────────────────
+function renderPlay() {
+  const h = HOLES[curHole];
+  const isJug = !!h.isJug;
+
+  document.getElementById('hole-pill').textContent = `${curHole+1} / ${HOLES.length}`;
+  document.getElementById('hdr-pub').textContent = h.name;
+  document.getElementById('hnav-name').textContent = h.name;
+  document.getElementById('progress-fill').style.width = `${((curHole) / HOLES.length) * 100}%`;
+
+  const badge = document.getElementById('hc-badge');
+  badge.textContent = curHole + 1;
+  badge.className = 'hc-badge' + (isJug ? ' is-jug' : '');
+
+  document.getElementById('hc-pub').textContent   = h.name;
+  document.getElementById('hc-addr').textContent  = h.addr;
+  document.getElementById('hc-drink').textContent = h.drink;
+  document.getElementById('hc-price').textContent = `$${h.price}`;
+  document.getElementById('hc-note').textContent  = h.note || '';
+
+  const parEl = document.getElementById('pd-num');
+  parEl.textContent = h.par;
+  parEl.className = 'pd-num' + (isJug ? ' is-jug' : '');
+
+  document.getElementById('btn-prev').disabled = curHole === 0;
+  document.getElementById('btn-next-nav').disabled = curHole === HOLES.length - 1;
+  document.getElementById('btn-next2').textContent = curHole === HOLES.length - 1 ? 'Finish 🏁' : 'Next ▶';
+
+  // Banners
+  let banners = '';
+  if (h.happyHour) banners += `
+    <div class="banner banner-hh">
+      <span class="banner-icon">⭐</span>
+      <div class="banner-text">
+        <div class="bt-title">Happy Hour</div>
+        <div class="bt-sub">${h.hhTime}</div>
+      </div>
+    </div>`;
+  if (isJug) banners += `
+    <div class="banner banner-jug">
+      <span class="banner-icon">🍺</span>
+      <div class="banner-text">
+        <div class="bt-title">Jug Hole — 1140ml</div>
+        <div class="bt-sub">Par ${h.par} sips. Good luck.</div>
+      </div>
+    </div>`;
+  document.getElementById('banner-area').innerHTML = banners
+    ? `<div style="padding:0 0 2px">${banners}</div>` : '';
+
+  // Scores
+  document.getElementById('scores-area').innerHTML = players.map((name,pi) => {
+    const sips = scores[pi][curHole];
+    return `
+      <div class="score-row">
+        <div class="sr-avi">${EMOJIS[pi]}</div>
+        <div class="sr-name">${name}</div>
+        <div class="sr-ctrl">
+          <button class="sip-btn" onclick="addSip(${pi},-1)">−</button>
+          <div class="sip-num ${sips ? '' : 'empty'}">${sips || '—'}</div>
+          <button class="sip-btn" onclick="addSip(${pi},1)">+</button>
+        </div>
+        <div class="vs-chip ${vcClass(sips,h.par)}">${vcLabel(sips,h.par)}</div>
+      </div>`;
+  }).join('');
+}
+
+function addSip(pi, d) {
+  let c = scores[pi][curHole];
+  if (c === 0 && d > 0) scores[pi][curHole] = 1;
+  else if (c === 0 && d < 0) return;
+  else scores[pi][curHole] = Math.max(0, c + d);
+  renderPlay();
+}
+
+function vcClass(s, par) {
+  if (!s) return '';
+  const d = s - par;
+  if (d <= -2) return 'vc-eagle';
+  if (d === -1) return 'vc-birdie';
+  if (d === 0)  return 'vc-par';
+  if (d === 1)  return 'vc-bogey';
+  return 'vc-double';
+}
+function vcLabel(s, par) {
+  if (!s) return '?';
+  const d = s - par;
+  if (d <= -2) return '🦅';
+  if (d === -1) return '🐦';
+  if (d === 0)  return 'PAR';
+  return `+${d}`;
+}
+function changeHole(d) {
+  const n = curHole + d;
+  if (n < 0) return;
+  if (n >= HOLES.length) { showTab('lb'); return; }
+  curHole = n;
+  renderPlay();
+}
+
+// ── TABS ───────────────────────────────────────
+function showTab(tab) {
+  ['play','card','lb'].forEach(t => {
+    document.getElementById(`tab-${t}`).style.display = t === tab ? 'block' : 'none';
+    document.getElementById(`bnav-${t === 'play' ? 'play' : t === 'card' ? 'card' : 'lb'}`).classList.toggle('active', t === tab);
+  });
+  if (tab === 'card') renderScorecard();
+  if (tab === 'lb')   renderLeaderboard();
+}
+
+// ── SCORECARD ──────────────────────────────────
+function renderScorecard() {
+  const tp = HOLES.reduce((s,h) => s+h.par, 0);
+  const header = `<tr><th>Player</th>${HOLES.map((_,i) => `<th>${i+1}</th>`).join('')}<th>Tot</th><th>+/−</th></tr>`;
+  const parRow = `<tr class="par-row"><td>Par</td>${HOLES.map(h=>`<td>${h.par}</td>`).join('')}<td>${tp}</td><td>—</td></tr>`;
+  const rows = players.map((name,pi) => {
+    let tot=0, pt=0, en=0;
+    const cells = HOLES.map((h,hi) => {
+      const s = scores[pi][hi];
+      if (!s) return `<td class="c-empty">—</td>`;
+      tot+=s; pt+=h.par; en++;
+      const d = s-h.par;
+      return `<td class="${d<0?'c-under':d>0?'c-over':'c-par'}">${s}</td>`;
+    }).join('');
+    const vp = en ? tot-pt : null;
+    const vs = vp===null ? '—' : vp>0 ? `+${vp}` : vp===0 ? 'E' : `${vp}`;
+    return `<tr><td>${EMOJIS[pi]} ${name}</td>${cells}<td class="c-total">${en?tot:'—'}</td><td class="${vp===null?'':vp<0?'c-under':vp>0?'c-over':'c-par'}">${vs}</td></tr>`;
+  }).join('');
+  document.getElementById('sc-table').innerHTML = header + parRow + rows;
+}
+
+// ── LEADERBOARD ────────────────────────────────
+function getStats(pi) {
+  let tot=0, pt=0, en=0, spend=0;
+  HOLES.forEach((h,hi) => {
+    if (scores[pi][hi]) { tot+=scores[pi][hi]; pt+=h.par; en++; spend+=h.price; }
+  });
+  return { tot, pt, en, vp: tot-pt, spend };
+}
+
+function renderLeaderboard() {
+  const ranked = players
+    .map((name,pi) => ({ name, pi, ...getStats(pi) }))
+    .sort((a,b) => !a.en&&!b.en?0:!a.en?1:!b.en?-1:a.vp-b.vp);
+
+  const medals = ['🥇','🥈','🥉'];
+  document.getElementById('lb-list').innerHTML = ranked.map((p,rank) => {
+    const vpStr = p.en ? (p.vp>0?`+${p.vp} vs par`:p.vp===0?'Even par':`${p.vp} vs par`) : 'No scores yet';
+    const col = !p.en?'var(--t3)':p.vp<0?'var(--g)':p.vp>0?'var(--red)':'var(--gold)';
+    return `
+      <div class="lb-card ${rank===0&&p.en?'lead':''}">
+        <div class="lb-rank">${medals[rank]||rank+1}</div>
+        <div class="lb-avi">${EMOJIS[p.pi]}</div>
+        <div class="lb-info">
+          <div class="lb-name">${p.name}</div>
+          <div class="lb-meta">
+            ${vpStr}
+            ${p.en ? `<span class="spend-chip">💸 $${p.spend} spent</span>` : ''}
+          </div>
+        </div>
+        <div class="lb-right">
+          <div class="lb-num" style="color:${col}">${p.en?p.tot:'—'}</div>
+          <div class="lb-unit">sips</div>
+        </div>
+      </div>`;
+  }).join('');
+
+  const allDone = players.every((_,pi) => HOLES.every((_,hi) => scores[pi][hi]>0));
+  const wa = document.getElementById('win-area');
+  if (allDone && players.length) {
+    const w = ranked[0];
+    wa.innerHTML = `
+      <div class="win-card">
+        <div class="win-title">🏁 Game Complete</div>
+        <div class="win-name">${EMOJIS[w.pi]} ${w.name}</div>
+        <div class="win-score">${w.tot} sips · ${w.vp>0?'+':''}${w.vp} vs par · $${w.spend} spent</div>
+        <div class="win-msg">Everyone else shouts them a drink 🍻</div>
+      </div>`;
+  } else wa.innerHTML = '';
+}
+
+window.onload = () => { players = ['']; renderSetup(); };
+</script>
+</body>
+</html>
