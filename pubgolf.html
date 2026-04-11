@@ -6,19 +6,18 @@
 <title>Pub Golf · North Melbourne</title>
 <style>
 :root {
-  --g:    #00e676;
-  --g2:   #69f0ae;
-  --gold: #ffc107;
-  --red:  #ff5252;
-  --blue: #40c4ff;
-  --bg:   #060e06;
-  --s1:   rgba(255,255,255,0.04);
-  --s2:   rgba(255,255,255,0.07);
-  --b1:   rgba(255,255,255,0.06);
-  --b2:   rgba(0,230,118,0.2);
-  --t1:   #ffffff;
-  --t2:   #8a9e8a;
-  --t3:   #3d533d;
+  --g:   #00e676;
+  --g2:  #69f0ae;
+  --gold:#ffc107;
+  --red: #ff5252;
+  --blue:#40c4ff;
+  --bg:  #060e06;
+  --s1:  rgba(255,255,255,0.04);
+  --s2:  rgba(255,255,255,0.07);
+  --b1:  rgba(255,255,255,0.06);
+  --t1:  #ffffff;
+  --t2:  #8a9e8a;
+  --t3:  #3d533d;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; overscroll-behavior: none; }
@@ -28,565 +27,353 @@ body {
   color: var(--t1);
   min-height: 100dvh;
 }
-
-/* ─── SCREENS ───────────────────────────────── */
 .screen { display: none; min-height: 100dvh; flex-direction: column; }
 .screen.active { display: flex; }
 
-/* ─── SETUP ─────────────────────────────────── */
-#setup { overflow-y: auto; padding: 0 0 40px; }
-
-.setup-hero {
-  padding: 56px 24px 32px;
-  text-align: center;
-  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0,230,118,0.08) 0%, transparent 70%);
+/* ══ RULES ════════════════════════════════════ */
+#rules {
+  align-items: center; justify-content: flex-start;
+  overflow-y: auto;
+  background: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(0,230,118,0.1) 0%, transparent 60%);
 }
-.hero-icon { font-size: 56px; display: block; margin-bottom: 16px; filter: drop-shadow(0 0 24px rgba(0,230,118,0.5)); }
-.hero-title {
-  font-size: 2.8rem;
-  font-weight: 900;
-  letter-spacing: -0.02em;
+.rules-inner { width: 100%; max-width: 440px; padding: 48px 22px 36px; display: flex; flex-direction: column; align-items: center; }
+.rules-logo  { font-size: 3.2rem; filter: drop-shadow(0 0 24px rgba(0,230,118,0.5)); margin-bottom: 10px; animation: up 0.5s ease both; }
+.rules-title {
+  font-size: 2.2rem; font-weight: 900; letter-spacing: -0.02em;
   background: linear-gradient(135deg, #fff 20%, var(--g) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  animation: up 0.5s 0.08s ease both;
 }
-.hero-sub { color: var(--t2); font-size: 0.82rem; margin-top: 6px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+.rules-sub { font-size: 0.7rem; color: var(--t2); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; margin-top: 4px; margin-bottom: 28px; animation: up 0.5s 0.12s ease both; }
 
-.setup-section { padding: 0 20px; margin-bottom: 28px; }
-.sec-label {
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--g);
-  margin-bottom: 12px;
-  padding-left: 2px;
+.rule-card {
+  width: 100%; background: var(--s1); border: 1px solid var(--b1);
+  border-radius: 18px; padding: 16px 18px; margin-bottom: 10px;
+  display: flex; align-items: flex-start; gap: 14px;
+  opacity: 0; transform: translateY(14px);
+  animation: up 0.45s ease both;
 }
+.rule-card:nth-child(1){ animation-delay:.25s }
+.rule-card:nth-child(2){ animation-delay:.4s  }
+.rule-card:nth-child(3){ animation-delay:.55s }
+.rule-card:nth-child(4){ animation-delay:.7s  }
+.rule-card:nth-child(5){ animation-delay:.85s }
+.rule-card:nth-child(6){ animation-delay:1s   }
+.rule-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 1px; }
+.rule-text strong { display: block; font-size: 0.88rem; font-weight: 800; margin-bottom: 3px; }
+.rule-text span { font-size: 0.76rem; color: var(--t2); line-height: 1.45; }
+.hl { color: var(--g); font-weight: 700; }
+.hg { color: var(--gold); font-weight: 700; }
 
-/* Player list */
-.player-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--b1);
+.rules-cta {
+  width: 100%; margin-top: 12px; background: var(--g); color: #000;
+  border: none; border-radius: 16px; padding: 18px;
+  font-size: 1rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+  cursor: pointer; box-shadow: 0 8px 32px rgba(0,230,118,0.25);
+  opacity: 0; animation: up 0.45s 1.2s ease both;
+  transition: transform 0.1s;
 }
+.rules-cta:active { transform: scale(0.97); }
+
+@keyframes up { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+
+/* ══ SETUP ════════════════════════════════════ */
+#setup { overflow-y: auto; padding-bottom: 40px; }
+.setup-hero {
+  padding: 44px 24px 24px; text-align: center;
+  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0,230,118,0.07) 0%, transparent 70%);
+}
+.hero-icon { font-size: 44px; display: block; margin-bottom: 10px; filter: drop-shadow(0 0 20px rgba(0,230,118,0.45)); }
+.hero-title {
+  font-size: 2.2rem; font-weight: 900; letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #fff 20%, var(--g) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-sub { color: var(--t2); font-size: 0.76rem; margin-top: 5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+
+.setup-section { padding: 0 20px; margin-bottom: 26px; }
+.sec-label { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--g); margin-bottom: 12px; }
+
+.player-row { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--b1); }
 .player-row:first-child { border-top: 1px solid var(--b1); }
-.p-avatar {
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  background: var(--s2);
-  border: 1px solid var(--b1);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.1rem;
-  flex-shrink: 0;
-}
-.p-input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  color: var(--t1);
-  font-size: 1rem;
-  font-weight: 600;
-  outline: none;
-}
+.p-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--s2); border: 1px solid var(--b1); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+.p-input { flex: 1; background: transparent; border: none; color: var(--t1); font-size: 0.95rem; font-weight: 600; outline: none; }
 .p-input::placeholder { color: var(--t3); font-weight: 400; }
-.btn-del {
-  width: 30px; height: 30px;
-  background: rgba(255,82,82,0.08);
-  border: 1px solid rgba(255,82,82,0.15);
-  color: var(--red);
-  border-radius: 50%;
-  font-size: 0.85rem;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-}
-.btn-add {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: none;
-  border: none;
-  color: var(--g);
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 14px 2px;
-  letter-spacing: 0.02em;
-}
+.btn-del { width: 28px; height: 28px; background: rgba(255,82,82,0.08); border: 1px solid rgba(255,82,82,0.15); color: var(--red); border-radius: 50%; font-size: 0.8rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.btn-add { background: none; border: none; color: var(--g); font-size: 0.86rem; font-weight: 700; cursor: pointer; padding: 13px 2px; display: flex; align-items: center; gap: 8px; }
 
-/* Course list */
-.course-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--b1);
-}
+/* Course preview */
+.course-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--b1); }
 .course-row:first-child { border-top: 1px solid var(--b1); }
-.cr-num {
-  width: 30px; height: 30px;
-  border-radius: 50%;
-  background: var(--s2);
-  border: 1px solid var(--b1);
-  font-size: 0.75rem;
-  font-weight: 800;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-  color: var(--g);
-}
+.cr-num { width: 27px; height: 27px; border-radius: 50%; background: var(--s2); border: 1px solid var(--b1); font-size: 0.7rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--g); }
 .cr-num.is-jug { background: rgba(255,193,7,0.08); border-color: rgba(255,193,7,0.2); color: var(--gold); }
+.cr-num.is-street { background: rgba(64,196,255,0.08); border-color: rgba(64,196,255,0.2); color: var(--blue); }
 .cr-info { flex: 1; min-width: 0; }
-.cr-name { font-size: 0.88rem; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.cr-drink { font-size: 0.75rem; color: var(--g); margin-top: 3px; font-weight: 500; }
-.cr-addr { font-size: 0.68rem; color: var(--t2); margin-top: 2px; }
-.cr-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
-.price-tag {
-  background: rgba(0,230,118,0.08);
-  border: 1px solid rgba(0,230,118,0.15);
-  border-radius: 20px;
-  padding: 3px 10px;
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: var(--g);
-  letter-spacing: 0.02em;
-}
-.par-tag {
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: var(--t2);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.badge {
-  border-radius: 5px;
-  padding: 2px 6px;
-  font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.badge-hh  { background: rgba(255,193,7,0.1); border: 1px solid rgba(255,193,7,0.2); color: var(--gold); }
-.badge-jug { background: rgba(255,193,7,0.08); border: 1px solid rgba(255,193,7,0.18); color: var(--gold); }
+.cr-name { font-size: 0.84rem; font-weight: 700; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.cr-drinks { font-size: 0.7rem; color: var(--t2); margin-top: 3px; }
+.cr-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+.price-range { background: rgba(0,230,118,0.08); border: 1px solid rgba(0,230,118,0.15); border-radius: 20px; padding: 2px 9px; font-size: 0.7rem; font-weight: 800; color: var(--g); white-space: nowrap; }
+.par-range { font-size: 0.6rem; font-weight: 700; color: var(--t2); letter-spacing: 0.06em; text-transform: uppercase; }
+.badge { border-radius: 5px; padding: 2px 5px; font-size: 0.55rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.badge-hh     { background: rgba(255,193,7,0.1);  border: 1px solid rgba(255,193,7,0.2);  color: var(--gold); }
+.badge-jug    { background: rgba(255,193,7,0.08); border: 1px solid rgba(255,193,7,0.18); color: var(--gold); }
+.badge-street { background: rgba(64,196,255,0.08);border: 1px solid rgba(64,196,255,0.18);color: var(--blue); }
 
-/* CTA */
-.cta-btn {
-  display: block;
-  margin: 0 20px;
-  background: var(--g);
-  color: #000;
-  border: none;
-  border-radius: 16px;
-  padding: 18px;
-  font-size: 1rem;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  width: calc(100% - 40px);
-  box-shadow: 0 8px 32px rgba(0,230,118,0.25), 0 0 0 1px rgba(0,230,118,0.1);
-  transition: transform 0.12s, box-shadow 0.12s;
-}
-.cta-btn:active { transform: scale(0.97); box-shadow: 0 4px 16px rgba(0,230,118,0.15); }
+.cta-btn { display: block; margin: 0 20px; background: var(--g); color: #000; border: none; border-radius: 16px; padding: 18px; font-size: 1rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; width: calc(100% - 40px); box-shadow: 0 8px 32px rgba(0,230,118,0.22); transition: transform 0.1s; }
+.cta-btn:active { transform: scale(0.97); }
 
-/* ─── HEADER ─────────────────────────────── */
-.header {
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: rgba(6,14,6,0.92);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--b1);
-  position: sticky; top: 0; z-index: 50;
-}
-.hdr-left { flex: 1 }
-.hdr-pub { font-size: 0.95rem; font-weight: 800; line-height: 1.2; }
-.hdr-sub { font-size: 0.65rem; color: var(--t2); margin-top: 2px; letter-spacing: 0.06em; text-transform: uppercase; }
-.hole-pill {
-  background: var(--g);
-  color: #000;
-  border-radius: 20px;
-  padding: 5px 13px;
-  font-size: 0.75rem;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-}
+/* ══ HEADER ═══════════════════════════════════ */
+.header { padding: 14px 20px; display: flex; align-items: center; gap: 12px; background: rgba(6,14,6,0.94); backdrop-filter: blur(20px); border-bottom: 1px solid var(--b1); position: sticky; top: 0; z-index: 50; }
+.hdr-left { flex: 1; }
+.hdr-pub { font-size: 0.95rem; font-weight: 800; }
+.hdr-sub { font-size: 0.6rem; color: var(--t2); margin-top: 2px; letter-spacing: 0.06em; text-transform: uppercase; }
+.hole-pill { background: var(--g); color: #000; border-radius: 20px; padding: 5px 13px; font-size: 0.74rem; font-weight: 900; letter-spacing: 0.04em; }
+.progress-bar { height: 2px; background: var(--s2); }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--g), var(--g2)); transition: width 0.4s cubic-bezier(0.4,0,0.2,1); box-shadow: 0 0 8px rgba(0,230,118,0.5); }
 
-/* Progress bar */
-.progress-bar {
-  height: 2px;
-  background: var(--s2);
-  position: relative;
-}
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--g), var(--g2));
-  transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
-  box-shadow: 0 0 8px rgba(0,230,118,0.6);
-}
-
-/* ─── BOTTOM NAV ─────────────────────────── */
-.bottom-nav {
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  background: rgba(6,14,6,0.96);
-  backdrop-filter: blur(20px);
-  border-top: 1px solid var(--b1);
-  display: flex;
-  z-index: 50;
-  padding-bottom: env(safe-area-inset-bottom, 4px);
-}
-.bnav {
-  flex: 1;
-  padding: 10px 8px 8px;
-  text-align: center;
-  cursor: pointer;
-  border: none;
-  background: none;
-  color: var(--t3);
-  font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: color 0.15s;
-}
+/* ══ BOTTOM NAV ═══════════════════════════════ */
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(6,14,6,0.96); backdrop-filter: blur(20px); border-top: 1px solid var(--b1); display: flex; z-index: 50; padding-bottom: env(safe-area-inset-bottom, 4px); }
+.bnav { flex: 1; padding: 10px 8px 8px; text-align: center; cursor: pointer; border: none; background: none; color: var(--t3); font-size: 0.6rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.15s; }
 .bnav .bi { font-size: 1.2rem; display: block; margin-bottom: 3px; }
 .bnav.active { color: var(--g); }
-
 .scrollable { overflow-y: auto; flex: 1; padding-bottom: 76px; }
 
-/* ─── HOLE NAV ───────────────────────────── */
-.hole-nav {
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.hnav-arrow {
-  width: 38px; height: 38px;
-  background: var(--s1);
-  border: 1px solid var(--b1);
-  border-radius: 10px;
-  color: var(--t1);
-  font-size: 0.9rem;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-  transition: background 0.1s;
-}
+/* ══ PLAY ═════════════════════════════════════ */
+.hole-nav { padding: 12px 20px; display: flex; align-items: center; gap: 12px; }
+.hnav-arrow { width: 38px; height: 38px; background: var(--s1); border: 1px solid var(--b1); border-radius: 10px; color: var(--t1); font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.1s; }
 .hnav-arrow:active { background: var(--s2); }
 .hnav-arrow:disabled { opacity: 0.2; cursor: default; }
 .hnav-center { flex: 1; text-align: center; }
-.hnav-lbl { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t2); }
+.hnav-lbl { font-size: 0.56rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t2); }
 .hnav-name { font-weight: 800; font-size: 0.9rem; margin-top: 2px; }
 
-/* ─── BANNERS ────────────────────────────── */
-.banner {
-  margin: 0 20px 10px;
-  border-radius: 14px;
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.banner-hh {
-  background: linear-gradient(135deg, rgba(255,193,7,0.08), rgba(255,152,0,0.04));
-  border: 1px solid rgba(255,193,7,0.2);
-}
-.banner-jug {
-  background: linear-gradient(135deg, rgba(255,193,7,0.06), rgba(255,82,82,0.04));
-  border: 1px solid rgba(255,193,7,0.18);
-}
-.banner-icon { font-size: 1.4rem; flex-shrink: 0; }
-.banner-text .bt-title { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.04em; color: var(--gold); }
-.banner-text .bt-sub { font-size: 0.7rem; color: rgba(255,193,7,0.5); margin-top: 2px; }
+.banner { margin: 0 20px 10px; border-radius: 14px; padding: 11px 15px; display: flex; align-items: center; gap: 12px; }
+.banner-hh     { background: linear-gradient(135deg, rgba(255,193,7,0.08), transparent); border: 1px solid rgba(255,193,7,0.2); }
+.banner-jug    { background: linear-gradient(135deg, rgba(255,193,7,0.06), transparent); border: 1px solid rgba(255,193,7,0.18); }
+.banner-street { background: linear-gradient(135deg, rgba(64,196,255,0.07), transparent); border: 1px solid rgba(64,196,255,0.18); }
+.banner-icon { font-size: 1.3rem; flex-shrink: 0; }
+.banner-text .bt-title { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; }
+.banner-text .bt-sub   { font-size: 0.67rem; margin-top: 2px; opacity: 0.6; }
+.banner-hh     .bt-title, .banner-jug .bt-title { color: var(--gold); }
+.banner-street .bt-title { color: var(--blue); }
 
-/* ─── HOLE CARD ──────────────────────────── */
-.hole-card {
-  margin: 0 20px 12px;
-  background: var(--s1);
-  border: 1px solid var(--b1);
-  border-radius: 20px;
-  overflow: hidden;
-}
-.hc-top {
-  padding: 20px;
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  border-bottom: 1px solid var(--b1);
-  background: linear-gradient(135deg, rgba(0,230,118,0.04) 0%, transparent 60%);
-}
-.hc-badge {
-  width: 44px; height: 44px;
-  border-radius: 12px;
-  background: rgba(0,230,118,0.1);
-  border: 1px solid rgba(0,230,118,0.2);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.2rem;
-  font-weight: 900;
-  color: var(--g);
-  flex-shrink: 0;
-}
-.hc-badge.is-jug { background: rgba(255,193,7,0.1); border-color: rgba(255,193,7,0.2); color: var(--gold); }
+/* Hole card */
+.hole-card { margin: 0 20px 10px; background: var(--s1); border: 1px solid var(--b1); border-radius: 20px; overflow: hidden; }
+.hc-top { padding: 18px; display: flex; align-items: flex-start; gap: 14px; border-bottom: 1px solid var(--b1); background: linear-gradient(135deg, rgba(0,230,118,0.04) 0%, transparent 60%); }
+.hc-badge { width: 44px; height: 44px; border-radius: 12px; background: rgba(0,230,118,0.1); border: 1px solid rgba(0,230,118,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 900; color: var(--g); flex-shrink: 0; }
+.hc-badge.is-jug    { background: rgba(255,193,7,0.1);  border-color: rgba(255,193,7,0.2);  color: var(--gold); }
+.hc-badge.is-street { background: rgba(64,196,255,0.1); border-color: rgba(64,196,255,0.2); color: var(--blue); }
 .hc-info { flex: 1; }
-.hc-pub { font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
-.hc-addr { font-size: 0.68rem; color: #6080c0; margin-top: 4px; }
-.hc-drink {
-  margin-top: 10px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--g);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.hc-price {
-  background: rgba(0,230,118,0.1);
-  border: 1px solid rgba(0,230,118,0.2);
-  border-radius: 20px;
-  padding: 2px 10px;
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: var(--g);
-}
-.hc-note { font-size: 0.68rem; color: var(--t2); margin-top: 6px; font-style: italic; }
+.hc-pub  { font-size: 1rem; font-weight: 800; }
+.hc-addr { font-size: 0.65rem; color: #6080c0; margin-top: 3px; }
+.hc-note { font-size: 0.66rem; color: var(--t2); margin-top: 6px; font-style: italic; }
 .par-display { text-align: center; flex-shrink: 0; }
-.pd-lbl { font-size: 0.55rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t2); }
-.pd-num {
-  font-size: 3rem;
-  font-weight: 900;
-  color: var(--g);
-  line-height: 1;
-  letter-spacing: -0.04em;
-  text-shadow: 0 0 24px rgba(0,230,118,0.4);
-}
-.pd-num.is-jug { color: var(--gold); text-shadow: 0 0 24px rgba(255,193,7,0.4); }
-.pd-sub { font-size: 0.58rem; color: var(--t2); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+.pd-lbl { font-size: 0.5rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t2); }
+.pd-num { font-size: 2.8rem; font-weight: 900; color: var(--g); line-height: 1; letter-spacing: -0.04em; text-shadow: 0 0 24px rgba(0,230,118,0.3); }
+.pd-num.is-jug    { color: var(--gold); text-shadow: 0 0 24px rgba(255,193,7,0.3); }
+.pd-num.is-street { color: var(--blue); text-shadow: 0 0 24px rgba(64,196,255,0.3); }
+.pd-num.mixed { font-size: 1.6rem; padding-top: 8px; text-shadow: none; }
+.pd-sub { font-size: 0.52rem; color: var(--t2); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
 
-/* ─── SCORE ROWS ─────────────────────────── */
-.scores-wrap { padding: 4px 0 0; }
-.score-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 20px;
-  border-bottom: 1px solid rgba(255,255,255,0.03);
-  transition: background 0.1s;
-}
-.score-row:last-child { border-bottom: none; }
-.sr-avi { font-size: 1.2rem; flex-shrink: 0; width: 28px; text-align: center; }
-.sr-name { flex: 1; font-weight: 700; font-size: 0.88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sr-ctrl { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.sip-btn {
-  width: 46px; height: 46px;
-  background: var(--s2);
-  border: 1px solid var(--b1);
-  border-radius: 50%;
-  color: var(--t1);
-  font-size: 1.4rem;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  transition: background 0.08s, transform 0.08s;
+/* ── DRINK MENU ──────────────────────────────── */
+.drink-menu { padding: 12px 18px; border-bottom: 1px solid var(--b1); }
+.drink-menu-label { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t2); margin-bottom: 9px; }
+.drink-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+.drink-pill {
+  background: var(--s1); border: 1.5px solid var(--b1);
+  border-radius: 22px; padding: 7px 13px;
+  font-size: 0.78rem; font-weight: 600; color: var(--t2);
+  cursor: pointer; transition: all 0.12s; white-space: nowrap;
+  display: flex; align-items: center; gap: 5px;
   user-select: none;
-  flex-shrink: 0;
 }
+.drink-pill:active { transform: scale(0.95); }
+.drink-pill.active {
+  background: rgba(0,230,118,0.1); border-color: var(--g);
+  color: var(--t1); font-weight: 700;
+}
+.dp-par { font-size: 0.66rem; background: rgba(0,230,118,0.15); border-radius: 8px; padding: 1px 5px; color: var(--g); font-weight: 800; }
+.drink-pill.active .dp-par { background: rgba(0,230,118,0.2); }
+.dp-price { font-size: 0.66rem; color: var(--t3); }
+.drink-pill.active .dp-price { color: var(--t2); }
+
+/* Fixed drink (jug) */
+.fixed-drink {
+  padding: 12px 18px; border-bottom: 1px solid var(--b1);
+  display: flex; align-items: center; gap: 10px;
+}
+.fd-icon { font-size: 1.4rem; }
+.fd-name { font-weight: 700; font-size: 0.9rem; color: var(--gold); }
+.fd-detail { font-size: 0.7rem; color: var(--t2); margin-top: 2px; }
+.fd-price { margin-left: auto; background: rgba(255,193,7,0.1); border: 1px solid rgba(255,193,7,0.2); border-radius: 20px; padding: 3px 10px; font-size: 0.72rem; font-weight: 800; color: var(--gold); }
+
+/* Score rows */
+.scores-area { padding: 4px 0; }
+.score-row { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px solid rgba(255,255,255,0.03); }
+.score-row:last-child { border-bottom: none; }
+.sr-left { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
+.sr-avi  { font-size: 1.1rem; flex-shrink: 0; }
+.sr-info { min-width: 0; }
+.sr-name { font-weight: 700; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sr-drink-tag { font-size: 0.62rem; color: var(--g); margin-top: 2px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sr-ctrl { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.sip-btn { width: 44px; height: 44px; background: var(--s2); border: 1px solid var(--b1); border-radius: 50%; color: var(--t1); font-size: 1.3rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.08s, transform 0.08s; user-select: none; }
 .sip-btn:active { background: rgba(0,230,118,0.1); transform: scale(0.88); }
-.sip-num {
-  min-width: 46px;
-  text-align: center;
-  font-size: 1.8rem;
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  color: #fff;
-}
-.sip-num.empty { color: var(--t3); font-size: 1.1rem; font-weight: 400; }
-.vs-chip {
-  min-width: 42px;
-  text-align: center;
-  font-size: 0.72rem;
-  font-weight: 900;
-  border-radius: 8px;
-  padding: 5px 4px;
-  flex-shrink: 0;
-  letter-spacing: 0.04em;
-}
+.vomit-btn { position: relative; width: 36px; height: 36px; background: rgba(255,82,82,0.06); border: 1px solid rgba(255,82,82,0.15); border-radius: 50%; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.08s, transform 0.08s; user-select: none; flex-shrink: 0; }
+.vomit-btn:active { transform: scale(0.88); }
+.vomit-btn.used { background: rgba(255,82,82,0.18); border-color: var(--red); }
+.vomit-count { position: absolute; top: -4px; right: -4px; background: var(--red); color: #fff; border-radius: 50%; width: 15px; height: 15px; font-size: 0.55rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.sip-num { min-width: 42px; text-align: center; font-size: 1.7rem; font-weight: 900; letter-spacing: -0.04em; }
+.sip-num.empty { color: var(--t3); font-size: 1rem; font-weight: 400; }
+.vs-chip { min-width: 40px; text-align: center; font-size: 0.7rem; font-weight: 900; border-radius: 8px; padding: 5px 4px; flex-shrink: 0; }
 .vc-eagle  { background: rgba(64,196,255,0.12); color: var(--blue); }
 .vc-birdie { background: rgba(0,230,118,0.12);  color: var(--g); }
 .vc-par    { background: rgba(255,193,7,0.1);   color: var(--gold); }
 .vc-bogey  { background: rgba(255,152,0,0.1);   color: #ff9800; }
 .vc-double { background: rgba(255,82,82,0.1);   color: var(--red); }
+.vc-none   { background: var(--s1); color: var(--t3); }
 
-/* ─── NAV BUTTONS ────────────────────────── */
 .nav-btns { padding: 0 20px 12px; display: flex; gap: 10px; }
-.btn-outline {
-  flex: 1;
-  background: var(--s1);
-  border: 1px solid var(--b1);
-  color: var(--t1);
-  border-radius: 14px;
-  padding: 14px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.1s;
-}
+.btn-outline { flex: 1; background: var(--s1); border: 1px solid var(--b1); color: var(--t1); border-radius: 14px; padding: 14px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
 .btn-outline:active { background: var(--s2); }
-.btn-main {
-  flex: 2;
-  background: var(--g);
-  color: #000;
-  border: none;
-  border-radius: 14px;
-  padding: 14px;
-  font-size: 0.88rem;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition: transform 0.1s;
-}
+.btn-main { flex: 2; background: var(--g); color: #000; border: none; border-radius: 14px; padding: 14px; font-size: 0.86rem; font-weight: 900; letter-spacing: 0.04em; cursor: pointer; transition: transform 0.1s; }
 .btn-main:active { transform: scale(0.97); }
 
-/* ─── SCORECARD ──────────────────────────── */
-.sc-outer {
-  margin: 12px 20px 20px;
-  background: var(--s1);
-  border: 1px solid var(--b1);
-  border-radius: 18px;
-  overflow-x: auto;
-}
+/* ══ SCORECARD ════════════════════════════════ */
+.sc-outer { margin: 10px 20px 20px; background: var(--s1); border: 1px solid var(--b1); border-radius: 18px; overflow-x: auto; }
 .sc-outer table { border-collapse: collapse; font-size: 0.72rem; }
-.sc-outer th {
-  background: rgba(255,255,255,0.03);
-  padding: 10px 7px;
-  text-align: center;
-  color: var(--t2);
-  font-weight: 800;
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.sc-outer th:first-child { text-align: left; padding-left: 16px; min-width: 80px; }
-.sc-outer td { padding: 9px 7px; text-align: center; border-top: 1px solid rgba(255,255,255,0.03); }
-.sc-outer td:first-child { text-align: left; padding-left: 16px; color: var(--t1); font-size: 0.72rem; white-space: nowrap; font-weight: 600; }
-.sc-outer .par-row td { color: var(--g); font-weight: 800; }
+.sc-outer th { background: rgba(255,255,255,0.03); padding: 9px 6px; text-align: center; color: var(--t2); font-weight: 800; font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+.sc-outer th:first-child { text-align: left; padding-left: 14px; min-width: 80px; }
+.sc-outer td { padding: 8px 6px; text-align: center; border-top: 1px solid rgba(255,255,255,0.03); }
+.sc-outer td:first-child { text-align: left; padding-left: 14px; color: var(--t1); font-size: 0.7rem; white-space: nowrap; font-weight: 600; }
+.sc-outer .par-row td { color: var(--g); font-weight: 800; font-size: 0.66rem; }
 .c-under { color: var(--g);   font-weight: 700; }
 .c-over  { color: var(--red); font-weight: 700; }
 .c-par   { color: var(--gold); font-weight: 700; }
 .c-empty { color: var(--t3); }
-.c-total { color: #fff; font-weight: 900; font-size: 0.88rem; }
+.c-total { color: #fff; font-weight: 900; }
 
-/* ─── LEADERBOARD ────────────────────────── */
+/* ══ LEADERBOARD ══════════════════════════════ */
 .lb-wrap { padding: 10px 20px; }
-.lb-card {
-  background: var(--s1);
-  border: 1px solid var(--b1);
-  border-radius: 18px;
-  padding: 16px;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  transition: transform 0.1s;
-}
-.lb-card.lead {
-  background: linear-gradient(135deg, rgba(255,193,7,0.06), rgba(255,193,7,0.02));
-  border-color: rgba(255,193,7,0.25);
-  box-shadow: 0 0 0 1px rgba(255,193,7,0.08), 0 8px 32px rgba(0,0,0,0.3);
-}
+.lb-card { background: var(--s1); border: 1px solid var(--b1); border-radius: 18px; padding: 15px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; }
+.lb-card.lead { background: linear-gradient(135deg, rgba(255,193,7,0.07), rgba(255,193,7,0.02)); border-color: rgba(255,193,7,0.25); box-shadow: 0 0 0 1px rgba(255,193,7,0.08), 0 8px 32px rgba(0,0,0,0.3); }
 .lb-rank { font-size: 1.3rem; width: 28px; text-align: center; flex-shrink: 0; }
-.lb-avi { font-size: 1.3rem; flex-shrink: 0; }
+.lb-avi  { font-size: 1.25rem; flex-shrink: 0; }
 .lb-info { flex: 1; min-width: 0; }
 .lb-name { font-weight: 800; font-size: 0.95rem; }
-.lb-meta { font-size: 0.68rem; color: var(--t2); margin-top: 3px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.spend-chip {
-  background: rgba(0,230,118,0.06);
-  border: 1px solid rgba(0,230,118,0.1);
-  border-radius: 10px;
-  padding: 2px 7px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: var(--g);
-}
+.lb-meta { font-size: 0.66rem; color: var(--t2); margin-top: 3px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.spend-chip { background: rgba(0,230,118,0.06); border: 1px solid rgba(0,230,118,0.1); border-radius: 9px; padding: 2px 7px; font-size: 0.62rem; font-weight: 700; color: var(--g); }
 .lb-right { text-align: right; flex-shrink: 0; }
-.lb-num { font-size: 2rem; font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
-.lb-unit { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t2); margin-top: 2px; }
+.lb-num  { font-size: 1.9rem; font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+.lb-unit { font-size: 0.54rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t2); margin-top: 2px; }
 
-.win-card {
-  margin: 0 20px 24px;
-  background: linear-gradient(135deg, rgba(0,230,118,0.06), rgba(0,230,118,0.02));
-  border: 1px solid rgba(0,230,118,0.2);
-  border-radius: 20px;
-  padding: 32px 24px;
-  text-align: center;
-  box-shadow: 0 0 60px rgba(0,230,118,0.08);
-}
-.win-title { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--g); }
-.win-name { font-size: 1.6rem; font-weight: 900; margin-top: 10px; letter-spacing: -0.02em; }
+.win-card { margin: 0 20px 24px; background: linear-gradient(135deg, rgba(0,230,118,0.07), rgba(0,230,118,0.02)); border: 1px solid rgba(0,230,118,0.2); border-radius: 20px; padding: 30px 22px; text-align: center; box-shadow: 0 0 60px rgba(0,230,118,0.07); }
+.win-label { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--g); }
+.win-name  { font-size: 1.7rem; font-weight: 900; margin-top: 10px; letter-spacing: -0.02em; }
 .win-score { font-size: 0.82rem; color: var(--g); margin-top: 6px; font-weight: 600; }
-.win-msg { font-size: 0.78rem; color: var(--t2); margin-top: 14px; }
+.win-msg   { font-size: 0.76rem; color: var(--t2); margin-top: 12px; }
 
-.hint { font-size: 0.68rem; color: var(--t2); text-align: center; padding: 12px 20px 0; }
+.hint { font-size: 0.67rem; color: var(--t2); text-align: center; padding: 10px 20px 0; }
 </style>
 </head>
 <body>
 
-<!-- ══ SETUP ══════════════════════════════════════ -->
-<div id="setup" class="screen active">
+<!-- ══ RULES ═══════════════════════════════════ -->
+<div id="rules" class="screen active">
+  <div class="rules-inner">
+    <span class="rules-logo">⛳</span>
+    <div class="rules-title">PUB GOLF</div>
+    <div class="rules-sub">North Melbourne · 57 Tram Belt</div>
+
+    <div class="rule-card">
+      <div class="rule-icon">🗺️</div>
+      <div class="rule-text">
+        <strong>9 pubs across North Melbourne</strong>
+        <span>Starting at Three Crowns for happy hour, up Errol St, ending at Kicks Bar in the CBD.</span>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-icon">🍺</div>
+      <div class="rule-text">
+        <strong>Pick your drink — it's tactical</strong>
+        <span>Each hole has drink options with different pars. Choose a <span class="hl">harder drink</span> (lower par) for more points if you nail it, or play it safe.</span>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-icon">🍺</div>
+      <div class="rule-text">
+        <strong>Jug hole at Town Hall</strong>
+        <span>No choice — everyone drinks a <span class="hg">full jug (1140ml)</span>. Par 7. This separates the field.</span>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-icon">🏪</div>
+      <div class="rule-text">
+        <strong>IGA street drink hole</strong>
+        <span>Grab a <span class="hl">cheap can from IGA</span>, drink it on the street. Pick whatever's cheapest.</span>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-icon">⛳</div>
+      <div class="rule-text">
+        <strong>Count every sip</strong>
+        <span>Tap + each time you sip. Finish your drink, enter your total. <span class="hl">Fewest sips vs par wins.</span></span>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-icon">🏆</div>
+      <div class="rule-text">
+        <strong>Lowest score wins a shout</strong>
+        <span>Everyone else buys the winner a drink at Kicks Bar. No excuses.</span>
+      </div>
+    </div>
+
+    <button class="rules-cta" onclick="showScreen('setup')">Let's Go ⛳</button>
+  </div>
+</div>
+
+<!-- ══ SETUP ════════════════════════════════════ -->
+<div id="setup" class="screen">
   <div class="setup-hero">
     <span class="hero-icon">⛳</span>
     <div class="hero-title">PUB GOLF</div>
-    <div class="hero-sub">North Melbourne · 57 Tram Belt · Fewest sips wins</div>
+    <div class="hero-sub">Enter your crew</div>
   </div>
 
   <div class="setup-section">
-    <div class="sec-label">Players</div>
+    <div class="sec-label">Teams</div>
     <div id="player-list"></div>
-    <button class="btn-add" onclick="addPlayer()">
-      <span style="font-size:1.1rem">＋</span> Add Player
-    </button>
+    <button class="btn-add" onclick="addPlayer()"><span style="font-size:1.1rem">＋</span> Add Team</button>
   </div>
 
   <div class="setup-section">
     <div class="sec-label">The Course — <span id="hole-count">9</span> holes</div>
     <div id="course-preview"></div>
-    <div class="hint">Fewest sips on the mandatory drink wins · ⭐ Happy Hour · 🍺 Jug hole</div>
+    <div class="hint">Pick your drink each hole for a tactical advantage</div>
   </div>
 
-  <div class="setup-section" style="margin-top:8px">
+  <div class="setup-section" style="margin-top:4px">
     <button class="cta-btn" onclick="startGame()">Tee Off ⛳</button>
   </div>
 </div>
 
-<!-- ══ MAIN ════════════════════════════════════════ -->
+<!-- ══ MAIN ═════════════════════════════════════ -->
 <div id="main" class="screen">
   <div class="header">
     <div class="hdr-left">
       <div class="hdr-pub" id="hdr-pub">Pub Golf</div>
-      <div class="hdr-sub">North Melbourne</div>
+      <div class="hdr-sub" id="hdr-sub">North Melbourne</div>
     </div>
     <div class="hole-pill" id="hole-pill">1 / 9</div>
   </div>
   <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
 
   <div class="bottom-nav">
-    <button class="bnav active" id="bnav-play" onclick="showTab('play')">
-      <span class="bi">🍺</span>Play
-    </button>
-    <button class="bnav" id="bnav-card" onclick="showTab('card')">
-      <span class="bi">📋</span>Scorecard
-    </button>
-    <button class="bnav" id="bnav-lb" onclick="showTab('lb')">
-      <span class="bi">🏆</span>Standings
-    </button>
+    <button class="bnav active" id="bnav-play" onclick="showTab('play')"><span class="bi">🍺</span>Play</button>
+    <button class="bnav" id="bnav-card" onclick="showTab('card')"><span class="bi">📋</span>Scorecard</button>
+    <button class="bnav" id="bnav-lb"   onclick="showTab('lb')"><span class="bi">🏆</span>Standings</button>
   </div>
 
-  <!-- PLAY -->
   <div id="tab-play" class="scrollable">
     <div class="hole-nav">
       <button class="hnav-arrow" id="btn-prev" onclick="changeHole(-1)">◀</button>
@@ -596,49 +383,37 @@ body {
       </div>
       <button class="hnav-arrow" id="btn-next-nav" onclick="changeHole(1)">▶</button>
     </div>
-
     <div id="banner-area"></div>
-
     <div class="hole-card">
       <div class="hc-top">
         <div class="hc-badge" id="hc-badge">1</div>
         <div class="hc-info">
-          <div class="hc-pub" id="hc-pub"></div>
+          <div class="hc-pub"  id="hc-pub"></div>
           <div class="hc-addr" id="hc-addr"></div>
-          <div class="hc-drink">
-            <span id="hc-drink"></span>
-            <span class="hc-price" id="hc-price"></span>
-          </div>
           <div class="hc-note" id="hc-note"></div>
         </div>
         <div class="par-display">
           <div class="pd-lbl">Par</div>
-          <div class="pd-num" id="pd-num"></div>
+          <div class="pd-num" id="pd-num">—</div>
           <div class="pd-sub">sips</div>
         </div>
       </div>
-      <div class="scores-wrap" id="scores-area"></div>
+      <div id="drink-section"></div>
+      <div class="scores-area" id="scores-area"></div>
     </div>
-
     <div class="nav-btns">
       <button class="btn-outline" onclick="changeHole(-1)">◀ Prev</button>
       <button class="btn-main" onclick="changeHole(1)" id="btn-next2">Next ▶</button>
     </div>
   </div>
 
-  <!-- SCORECARD -->
   <div id="tab-card" class="scrollable" style="display:none">
-    <div style="padding:16px 20px 4px">
-      <div class="sec-label" style="color:var(--t2)">Scorecard</div>
-    </div>
+    <div style="padding:16px 20px 4px"><div class="sec-label" style="color:var(--t2)">Scorecard</div></div>
     <div class="sc-outer"><table id="sc-table"></table></div>
   </div>
 
-  <!-- LEADERBOARD -->
   <div id="tab-lb" class="scrollable" style="display:none">
-    <div style="padding:16px 20px 4px">
-      <div class="sec-label" style="color:var(--t2)">Standings</div>
-    </div>
+    <div style="padding:16px 20px 4px"><div class="sec-label" style="color:var(--t2)">Standings</div></div>
     <div class="lb-wrap" id="lb-list"></div>
     <div id="win-area"></div>
   </div>
@@ -646,304 +421,366 @@ body {
 
 <script>
 // ═══════════════════════════════════════════════
-//  COURSE
+//  COURSE — drinks[] = options per hole
+//  fixed: true = no choice (jug hole)
+//  isJug / isStreet = visual flags
 // ═══════════════════════════════════════════════
 const HOLES = [
   {
-    name: "Three Crowns Hotel",
-    addr: "183 Queensberry St, Carlton",
-    drink: "🍺 Pint of Carlton Draught",
-    price: 8,
-    par: 4,
-    happyHour: true,
-    hhTime: "4–6pm weekdays — $8 pints",
-    note: "Kick off with a bargain"
+    name: "Three Crowns Hotel", addr: "365 Victoria St, West Melbourne",
+    note: "Happy hour — go hard early",
+    happyHour: true, hhTime: "4–6pm weekdays — $8 pints",
+    fixed: true,
+    drinks: [
+      { name:"Carlton Draught", icon:"🍺", price:8, par:4 },
+    ]
   },
   {
-    name: "Town Hall Hotel",
-    addr: "33 Errol St, North Melbourne",
-    drink: "🍺 Jug of house lager",
-    price: 22,
-    par: 7,
-    isJug: true,
-    happyHour: true,
-    hhTime: "4–7pm weekdays — happy hour jug",
-    note: "1140ml. Happy hour makes it bearable."
+    name: "Town Hall Hotel", addr: "33 Errol St, North Melbourne",
+    note: "No choice. 1140ml. Good luck.",
+    happyHour: true, hhTime: "4–7pm weekdays — happy hour jug pricing",
+    isJug: true, fixed: true,
+    drinks: [
+      { name:"Jug of Carlton Draught", icon:"🍺", price:22, par:7 },
+    ]
   },
   {
-    name: "The Errol",
-    addr: "51 Errol St, North Melbourne",
-    drink: "🍺 Pint of pale ale",
-    price: 13,
-    par: 4,
-    note: "Classic Errol St local"
+    name: "IGA Bottle Shop", addr: "Errol St, North Melbourne",
+    note: "Go in, grab any can or bottle you want — drink it on the street",
+    isStreet: true, fixed: true,
+    drinks: [
+      { name:"Your pick", icon:"🍺", price:0, par:4 },
+    ]
   },
   {
-    name: "Royal Hotel",
-    addr: "68 Errol St, North Melbourne",
-    drink: "🥃 Double scotch & dry",
-    price: 14,
-    par: 2,
-    note: "Spirits hole — pace yourself"
+    name: "Limerick Castle Hotel", addr: "161 Errol St, North Melbourne",
+    note: "Old school Irish local — est. 1866",
+    fixed: true,
+    drinks: [
+      { name:"Jameson neat", icon:"🥃", price:10, par:2 },
+    ]
   },
   {
-    name: "The Station Hotel",
-    addr: "176 Errol St, North Melbourne",
-    drink: "🍺 Pint of lager",
-    price: 12,
-    par: 4,
-    note: "Near North Melbourne station"
+    name: "Drunken Poet", addr: "65 Peel St, North Melbourne",
+    note: "The iconic stop — thick stout",
+    fixed: true,
+    drinks: [
+      { name:"Guinness pint", icon:"🍺", price:13, par:5 },
+    ]
   },
   {
-    name: "Drunken Poet",
-    addr: "65 Peel St, North Melbourne",
-    drink: "🍺 Pint of Guinness",
-    price: 13,
-    par: 5,
-    note: "The iconic stop — thick stout separates the field"
+    name: "Victoria Hotel", addr: "312 Victoria St, North Melbourne",
+    note: "Est. 1863 — corner of Peel & Victoria St",
+    fixed: true,
+    drinks: [
+      { name:"House lager", icon:"🍺", price:12, par:4 },
+    ]
   },
   {
-    name: "The Highlander Hotel",
-    addr: "Victoria St, North Melbourne",
-    drink: "🥃 House whisky neat",
-    price: 10,
-    par: 1,
-    note: "One sip. Don't be a coward."
+    name: "Central Club Hotel", addr: "246 Victoria St, North Melbourne",
+    note: "Head east along Victoria St",
+    fixed: true,
+    drinks: [
+      { name:"House pale ale", icon:"🍺", price:12, par:4 },
+    ]
   },
   {
-    name: "Victoria Hotel",
-    addr: "Victoria St, North Melbourne",
-    drink: "🍺 Pint of lager",
-    price: 12,
-    par: 4,
-    note: "Nearly there — keep it together"
+    name: "The Last Chance", addr: "238 Victoria St, North Melbourne",
+    note: "Rock & roll bar — next door to Central Club",
+    fixed: true,
+    drinks: [
+      { name:"Stone & Wood Pacific Ale", icon:"🍺", price:11, par:4 },
+    ]
   },
   {
-    name: "The 19th Hole",
-    addr: "Wherever you end up",
-    drink: "🥂 Double shot of tequila",
-    price: 16,
-    par: 1,
-    note: "Last hole. Down it."
-  }
+    name: "Kicks Bar", addr: "Level 1, 450 Elizabeth St, Melbourne CBD",
+    note: "Last hole. Finish strong.",
+    fixed: true,
+    drinks: [
+      { name:"Double shot", icon:"🥂", price:14, par:1 },
+    ]
+  },
 ];
 
 // ═══════════════════════════════════════════════
 const EMOJIS = ["🦁","🐯","🦊","🐺","🐻","🦅","🐲","🦄","🎩"];
-let players = [], scores = {}, curHole = 0;
+let players = [];
+let scores  = {}; // scores[pi][hi] = sips
+let drinks  = {}; // drinks[pi][hi] = drink index within HOLES[hi].drinks
+let vomits  = {}; // vomits[pi] = total vomit count (+4 each)
+let curHole = 0;
 
-function totalCourse() { return HOLES.reduce((s,h) => s + h.price, 0); }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
 
-// ── SETUP ──────────────────────────────────────
+// ── SETUP ─────────────────────────────────────
 function renderSetup() {
   document.getElementById('hole-count').textContent = HOLES.length;
-
   document.getElementById('player-list').innerHTML = players.map((p,i) => `
     <div class="player-row">
       <div class="p-avatar">${EMOJIS[i]}</div>
-      <input class="p-input" type="text" placeholder="Player ${i+1}" value="${p}" oninput="players[${i}]=this.value">
+      <input class="p-input" type="text" placeholder="Team ${i+1}" value="${p}" oninput="players[${i}]=this.value">
       ${players.length > 1 ? `<button class="btn-del" onclick="removePlayer(${i})">✕</button>` : ''}
-    </div>
-  `).join('');
+    </div>`).join('');
 
-  document.getElementById('course-preview').innerHTML = HOLES.map((h,i) => `
-    <div class="course-row">
-      <div class="cr-num${h.isJug ? ' is-jug' : ''}">${i+1}</div>
-      <div class="cr-info">
-        <div class="cr-name">
-          ${h.name}
-          ${h.happyHour ? '<span class="badge badge-hh">⭐ HH</span>' : ''}
-          ${h.isJug     ? '<span class="badge badge-jug">Jug</span>' : ''}
+  document.getElementById('course-preview').innerHTML = HOLES.map((h,i) => {
+    const prices = h.drinks.map(d=>`$${d.price}`);
+    const pars   = [...new Set(h.drinks.map(d=>d.par))];
+    const priceStr = prices.length > 1 ? `${prices[0]}–${prices[prices.length-1]}` : prices[0];
+    const parStr   = pars.length > 1   ? `Par ${pars[0]}–${pars[pars.length-1]}`   : `Par ${pars[0]}`;
+    const drinkStr = h.fixed ? h.drinks[0].name : h.drinks.map(d=>`${d.icon} ${d.name}`).join(' · ');
+    return `
+      <div class="course-row">
+        <div class="cr-num${h.isJug?'  is-jug':h.isStreet?' is-street':''}">${i+1}</div>
+        <div class="cr-info">
+          <div class="cr-name">
+            ${h.name}
+            ${h.happyHour ? '<span class="badge badge-hh">⭐ HH</span>' : ''}
+            ${h.isJug     ? '<span class="badge badge-jug">Jug</span>' : ''}
+            ${h.isStreet  ? '<span class="badge badge-street">Street</span>' : ''}
+          </div>
+          <div class="cr-drinks">${drinkStr}</div>
         </div>
-        <div class="cr-drink">${h.drink}</div>
-        <div class="cr-addr">${h.addr}</div>
-      </div>
-      <div class="cr-right">
-        <div class="price-tag">$${h.price}</div>
-        <div class="par-tag">Par ${h.par}</div>
-      </div>
-    </div>
-  `).join('');
+        <div class="cr-right">
+          <div class="price-range">${priceStr}</div>
+          <div class="par-range">${parStr}</div>
+        </div>
+      </div>`;
+  }).join('');
 }
 
 function addPlayer() {
   if (players.length >= 8) return;
   players.push('');
   renderSetup();
-  setTimeout(() => { const ins = document.querySelectorAll('.p-input'); ins[ins.length-1].focus(); }, 40);
+  setTimeout(() => { const ins=document.querySelectorAll('.p-input'); ins[ins.length-1].focus(); }, 40);
 }
 function removePlayer(i) { players.splice(i,1); renderSetup(); }
 
 function startGame() {
   const ins = document.querySelectorAll('.p-input');
-  players = Array.from(ins).map((el,i) => el.value.trim() || `Player ${i+1}`);
+  players = Array.from(ins).map((el,i) => el.value.trim() || `Team ${i+1}`);
   if (!players.length) return;
-  scores = {};
-  players.forEach((_,pi) => { scores[pi] = {}; HOLES.forEach((_,hi) => scores[pi][hi] = 0); });
+  scores = {}; drinks = {}; vomits = {};
+  players.forEach((_,pi) => {
+    scores[pi] = {}; drinks[pi] = {}; vomits[pi] = 0;
+    HOLES.forEach((h,hi) => { scores[pi][hi] = 0; drinks[pi][hi] = 0; });
+  });
   curHole = 0;
-  document.getElementById('setup').classList.remove('active');
-  document.getElementById('main').classList.add('active');
+  showScreen('main');
   renderPlay(); showTab('play');
 }
 
-// ── PLAY ───────────────────────────────────────
+// ── PLAY ──────────────────────────────────────
 function renderPlay() {
   const h = HOLES[curHole];
-  const isJug = !!h.isJug;
-
   document.getElementById('hole-pill').textContent = `${curHole+1} / ${HOLES.length}`;
-  document.getElementById('hdr-pub').textContent = h.name;
+  document.getElementById('hdr-pub').textContent  = h.name;
+  document.getElementById('hdr-sub').textContent  = h.addr;
+  document.getElementById('progress-fill').style.width = `${(curHole/HOLES.length)*100}%`;
   document.getElementById('hnav-name').textContent = h.name;
-  document.getElementById('progress-fill').style.width = `${((curHole) / HOLES.length) * 100}%`;
 
-  const badge = document.getElementById('hc-badge');
-  badge.textContent = curHole + 1;
-  badge.className = 'hc-badge' + (isJug ? ' is-jug' : '');
+  // Badge type
+  const badgeEl = document.getElementById('hc-badge');
+  badgeEl.textContent = curHole+1;
+  badgeEl.className = 'hc-badge' + (h.isJug?'  is-jug':h.isStreet?' is-street':'');
 
-  document.getElementById('hc-pub').textContent   = h.name;
-  document.getElementById('hc-addr').textContent  = h.addr;
-  document.getElementById('hc-drink').textContent = h.drink;
-  document.getElementById('hc-price').textContent = `$${h.price}`;
-  document.getElementById('hc-note').textContent  = h.note || '';
+  document.getElementById('hc-pub').textContent  = h.name;
+  document.getElementById('hc-addr').textContent = h.addr;
+  document.getElementById('hc-note').textContent = h.note||'';
 
+  // Par display — show range if players have different selections
+  const pars = players.map((_,pi) => h.drinks[drinks[pi][curHole]]?.par ?? h.drinks[0].par);
+  const minP = Math.min(...pars), maxP = Math.max(...pars);
   const parEl = document.getElementById('pd-num');
-  parEl.textContent = h.par;
-  parEl.className = 'pd-num' + (isJug ? ' is-jug' : '');
+  if (minP === maxP) {
+    parEl.textContent = minP;
+    parEl.className = 'pd-num' + (h.isJug?' is-jug':h.isStreet?' is-street':'');
+  } else {
+    parEl.textContent = `${minP}–${maxP}`;
+    parEl.className = 'pd-num mixed';
+  }
 
   document.getElementById('btn-prev').disabled = curHole === 0;
-  document.getElementById('btn-next-nav').disabled = curHole === HOLES.length - 1;
-  document.getElementById('btn-next2').textContent = curHole === HOLES.length - 1 ? 'Finish 🏁' : 'Next ▶';
+  document.getElementById('btn-next-nav').disabled = curHole === HOLES.length-1;
+  document.getElementById('btn-next2').textContent = curHole===HOLES.length-1 ? 'Finish 🏁' : 'Next ▶';
 
   // Banners
   let banners = '';
-  if (h.happyHour) banners += `
-    <div class="banner banner-hh">
-      <span class="banner-icon">⭐</span>
-      <div class="banner-text">
-        <div class="bt-title">Happy Hour</div>
-        <div class="bt-sub">${h.hhTime}</div>
-      </div>
-    </div>`;
-  if (isJug) banners += `
-    <div class="banner banner-jug">
-      <span class="banner-icon">🍺</span>
-      <div class="banner-text">
-        <div class="bt-title">Jug Hole — 1140ml</div>
-        <div class="bt-sub">Par ${h.par} sips. Good luck.</div>
-      </div>
-    </div>`;
-  document.getElementById('banner-area').innerHTML = banners
-    ? `<div style="padding:0 0 2px">${banners}</div>` : '';
+  if (h.happyHour) banners += `<div class="banner banner-hh"><span class="banner-icon">⭐</span><div class="banner-text"><div class="bt-title">Happy Hour</div><div class="bt-sub">${h.hhTime}</div></div></div>`;
+  if (h.isJug)     banners += `<div class="banner banner-jug"><span class="banner-icon">🍺</span><div class="banner-text"><div class="bt-title">Jug Hole — 1140ml</div><div class="bt-sub">No choice. Par 7. Godspeed.</div></div></div>`;
+  if (h.isStreet)  banners += `<div class="banner banner-street"><span class="banner-icon">🏪</span><div class="banner-text"><div class="bt-title">Street Drink — IGA</div><div class="bt-sub">Grab a can, drink it outside. No rules.</div></div></div>`;
+  document.getElementById('banner-area').innerHTML = banners ? `<div style="padding:0 0 2px">${banners}</div>` : '';
 
-  // Scores
+  // Drink section
+  const ds = document.getElementById('drink-section');
+  if (h.fixed) {
+    const d = h.drinks[0];
+    ds.innerHTML = `<div class="fixed-drink">
+      <span class="fd-icon">${d.icon}</span>
+      <div><div class="fd-name">${d.name}</div><div class="fd-detail">Par ${d.par} sips · Everyone drinks this</div></div>
+      <div class="fd-price">$${d.price}</div>
+    </div>`;
+  } else {
+    ds.innerHTML = `<div class="drink-menu">
+      <div class="drink-menu-label">Choose your drink — tap to select per team below</div>
+      <div class="drink-pills">
+        ${h.drinks.map((d,di) => `
+          <div class="drink-pill" id="pill-${di}" onclick="selectDrinkAll(${di})">
+            ${d.icon} ${d.name}
+            <span class="dp-par">p${d.par}</span>
+            <span class="dp-price">$${d.price}</span>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  // Score rows
   document.getElementById('scores-area').innerHTML = players.map((name,pi) => {
+    const di   = drinks[pi][curHole];
+    const d    = h.drinks[Math.min(di, h.drinks.length-1)];
     const sips = scores[pi][curHole];
+    const par  = d.par;
+
+    const playerPills = h.fixed ? '' : `<div style="padding:4px 18px 10px; display:flex; flex-wrap:wrap; gap:5px; border-bottom:1px solid rgba(255,255,255,0.03)">
+      ${h.drinks.map((opt,dj) => `
+        <div onclick="selectDrink(${pi},${dj})" style="background:${dj===di?'rgba(0,230,118,0.12)':'rgba(255,255,255,0.04)'};border:1px solid ${dj===di?'var(--g)':'rgba(255,255,255,0.06)'};border-radius:16px;padding:4px 10px;font-size:0.7rem;font-weight:${dj===di?'700':'500'};color:${dj===di?'var(--t1)':'var(--t2)'};cursor:pointer;white-space:nowrap">
+          ${opt.icon} ${opt.name} <span style="color:${dj===di?'var(--g)':'var(--t3)'}">p${opt.par}</span>
+        </div>`).join('')}
+    </div>`;
+
     return `
+      ${playerPills}
       <div class="score-row">
-        <div class="sr-avi">${EMOJIS[pi]}</div>
-        <div class="sr-name">${name}</div>
+        <div class="sr-left">
+          <span class="sr-avi">${EMOJIS[pi]}</span>
+          <div class="sr-info">
+            <div class="sr-name">${name}</div>
+            <div class="sr-drink-tag">${d.icon} ${d.name} · $${d.price} · Par ${par}</div>
+          </div>
+        </div>
         <div class="sr-ctrl">
           <button class="sip-btn" onclick="addSip(${pi},-1)">−</button>
-          <div class="sip-num ${sips ? '' : 'empty'}">${sips || '—'}</div>
+          <div class="sip-num ${sips?'':'empty'}">${sips||'—'}</div>
           <button class="sip-btn" onclick="addSip(${pi},1)">+</button>
         </div>
-        <div class="vs-chip ${vcClass(sips,h.par)}">${vcLabel(sips,h.par)}</div>
+        <div class="vs-chip ${vcClass(sips,par)}">${vcLabel(sips,par)}</div>
+        <button class="vomit-btn ${vomits[pi]?'used':''}" onclick="addVomit(${pi})" title="+4 penalty">🤮${vomits[pi]?`<span class="vomit-count">${vomits[pi]}</span>`:''}</button>
       </div>`;
   }).join('');
 }
 
-function addSip(pi, d) {
-  let c = scores[pi][curHole];
-  if (c === 0 && d > 0) scores[pi][curHole] = 1;
-  else if (c === 0 && d < 0) return;
-  else scores[pi][curHole] = Math.max(0, c + d);
+function selectDrink(pi, di) {
+  drinks[pi][curHole] = di;
+  renderPlay();
+}
+function selectDrinkAll(di) {
+  players.forEach((_,pi) => drinks[pi][curHole] = di);
   renderPlay();
 }
 
-function vcClass(s, par) {
-  if (!s) return '';
-  const d = s - par;
-  if (d <= -2) return 'vc-eagle';
-  if (d === -1) return 'vc-birdie';
-  if (d === 0)  return 'vc-par';
-  if (d === 1)  return 'vc-bogey';
+function addSip(pi, d) {
+  let c = scores[pi][curHole];
+  if (c===0 && d>0) scores[pi][curHole]=1;
+  else if (c===0 && d<0) return;
+  else scores[pi][curHole]=Math.max(0,c+d);
+  renderPlay();
+}
+function addVomit(pi) {
+  vomits[pi]++;
+  renderPlay();
+}
+
+function vcClass(s,par) {
+  if (!s) return 'vc-none';
+  const d=s-par;
+  if (d<=-2) return 'vc-eagle';
+  if (d===-1) return 'vc-birdie';
+  if (d===0)  return 'vc-par';
+  if (d===1)  return 'vc-bogey';
   return 'vc-double';
 }
-function vcLabel(s, par) {
+function vcLabel(s,par) {
   if (!s) return '?';
-  const d = s - par;
-  if (d <= -2) return '🦅';
-  if (d === -1) return '🐦';
-  if (d === 0)  return 'PAR';
+  const d=s-par;
+  if (d<=-2) return '🦅';
+  if (d===-1) return '🐦';
+  if (d===0)  return 'PAR';
   return `+${d}`;
 }
 function changeHole(d) {
-  const n = curHole + d;
-  if (n < 0) return;
-  if (n >= HOLES.length) { showTab('lb'); return; }
-  curHole = n;
-  renderPlay();
+  const n=curHole+d;
+  if (n<0) return;
+  if (n>=HOLES.length) { showTab('lb'); return; }
+  curHole=n; renderPlay();
 }
 
-// ── TABS ───────────────────────────────────────
+// ── TABS ──────────────────────────────────────
 function showTab(tab) {
   ['play','card','lb'].forEach(t => {
-    document.getElementById(`tab-${t}`).style.display = t === tab ? 'block' : 'none';
-    document.getElementById(`bnav-${t === 'play' ? 'play' : t === 'card' ? 'card' : 'lb'}`).classList.toggle('active', t === tab);
+    document.getElementById(`tab-${t}`).style.display = t===tab?'block':'none';
+    document.getElementById(`bnav-${t==='play'?'play':t==='card'?'card':'lb'}`).classList.toggle('active',t===tab);
   });
-  if (tab === 'card') renderScorecard();
-  if (tab === 'lb')   renderLeaderboard();
+  if (tab==='card') renderScorecard();
+  if (tab==='lb')   renderLeaderboard();
 }
 
-// ── SCORECARD ──────────────────────────────────
+// ── SCORECARD ─────────────────────────────────
+function playerPar(pi,hi) { return HOLES[hi].drinks[Math.min(drinks[pi][hi], HOLES[hi].drinks.length-1)].par; }
+
 function renderScorecard() {
-  const tp = HOLES.reduce((s,h) => s+h.par, 0);
-  const header = `<tr><th>Player</th>${HOLES.map((_,i) => `<th>${i+1}</th>`).join('')}<th>Tot</th><th>+/−</th></tr>`;
-  const parRow = `<tr class="par-row"><td>Par</td>${HOLES.map(h=>`<td>${h.par}</td>`).join('')}<td>${tp}</td><td>—</td></tr>`;
+  const header = `<tr><th>Team</th>${HOLES.map((_,i)=>`<th>${i+1}</th>`).join('')}<th>🤮</th><th>Tot</th><th>+/−</th></tr>`;
   const rows = players.map((name,pi) => {
-    let tot=0, pt=0, en=0;
-    const cells = HOLES.map((h,hi) => {
-      const s = scores[pi][hi];
+    let tot=0,pt=0,en=0;
+    const cells = HOLES.map((h,hi)=>{
+      const s=scores[pi][hi], par=playerPar(pi,hi);
       if (!s) return `<td class="c-empty">—</td>`;
-      tot+=s; pt+=h.par; en++;
-      const d = s-h.par;
+      tot+=s; pt+=par; en++;
+      const d=s-par;
       return `<td class="${d<0?'c-under':d>0?'c-over':'c-par'}">${s}</td>`;
     }).join('');
-    const vp = en ? tot-pt : null;
-    const vs = vp===null ? '—' : vp>0 ? `+${vp}` : vp===0 ? 'E' : `${vp}`;
-    return `<tr><td>${EMOJIS[pi]} ${name}</td>${cells}<td class="c-total">${en?tot:'—'}</td><td class="${vp===null?'':vp<0?'c-under':vp>0?'c-over':'c-par'}">${vs}</td></tr>`;
+    const penalty=(vomits[pi]||0)*4;
+    tot+=penalty;
+    const vp=en?tot-pt:null;
+    const vs=vp===null?'—':vp>0?`+${vp}`:vp===0?'E':`${vp}`;
+    const penCell=penalty?`<td class="c-over">+${penalty}</td>`:`<td class="c-empty">—</td>`;
+    return `<tr><td>${EMOJIS[pi]} ${name}</td>${cells}${penCell}<td class="c-total">${en?tot:'—'}</td><td class="${vp===null?'':vp<0?'c-under':vp>0?'c-over':'c-par'}">${vs}</td></tr>`;
   }).join('');
-  document.getElementById('sc-table').innerHTML = header + parRow + rows;
+  document.getElementById('sc-table').innerHTML = header+rows;
 }
 
-// ── LEADERBOARD ────────────────────────────────
+// ── LEADERBOARD ───────────────────────────────
 function getStats(pi) {
-  let tot=0, pt=0, en=0, spend=0;
-  HOLES.forEach((h,hi) => {
-    if (scores[pi][hi]) { tot+=scores[pi][hi]; pt+=h.par; en++; spend+=h.price; }
+  let tot=0,pt=0,en=0,spend=0;
+  HOLES.forEach((h,hi)=>{
+    if (scores[pi][hi]) {
+      const d=h.drinks[Math.min(drinks[pi][hi],h.drinks.length-1)];
+      tot+=scores[pi][hi]; pt+=d.par; en++; spend+=d.price;
+    }
   });
-  return { tot, pt, en, vp: tot-pt, spend };
+  const penalty = (vomits[pi]||0) * 4;
+  tot += penalty;
+  return { tot, pt, en, vp:tot-pt, spend, penalty };
 }
 
 function renderLeaderboard() {
   const ranked = players
     .map((name,pi) => ({ name, pi, ...getStats(pi) }))
-    .sort((a,b) => !a.en&&!b.en?0:!a.en?1:!b.en?-1:a.vp-b.vp);
+    .sort((a,b)=>!a.en&&!b.en?0:!a.en?1:!b.en?-1:a.vp-b.vp);
 
-  const medals = ['🥇','🥈','🥉'];
-  document.getElementById('lb-list').innerHTML = ranked.map((p,rank) => {
-    const vpStr = p.en ? (p.vp>0?`+${p.vp} vs par`:p.vp===0?'Even par':`${p.vp} vs par`) : 'No scores yet';
+  const medals=['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣'];
+  document.getElementById('lb-list').innerHTML = ranked.map((p,rank)=>{
+    const vpStr = p.en?(p.vp>0?`+${p.vp} vs par`:p.vp===0?'Even par':`${p.vp} vs par`):'No scores yet';
     const col = !p.en?'var(--t3)':p.vp<0?'var(--g)':p.vp>0?'var(--red)':'var(--gold)';
     return `
       <div class="lb-card ${rank===0&&p.en?'lead':''}">
-        <div class="lb-rank">${medals[rank]||rank+1}</div>
+        <div class="lb-rank">${medals[rank]}</div>
         <div class="lb-avi">${EMOJIS[p.pi]}</div>
         <div class="lb-info">
           <div class="lb-name">${p.name}</div>
-          <div class="lb-meta">
-            ${vpStr}
-            ${p.en ? `<span class="spend-chip">💸 $${p.spend} spent</span>` : ''}
-          </div>
+          <div class="lb-meta">${vpStr} ${p.en?`<span class="spend-chip">💸 $${p.spend}</span>`:''}${p.penalty?`<span class="spend-chip" style="background:rgba(255,82,82,0.15);color:var(--red)">🤮 +${p.penalty}</span>`:''}</div>
         </div>
         <div class="lb-right">
           <div class="lb-num" style="color:${col}">${p.en?p.tot:'—'}</div>
@@ -952,21 +789,20 @@ function renderLeaderboard() {
       </div>`;
   }).join('');
 
-  const allDone = players.every((_,pi) => HOLES.every((_,hi) => scores[pi][hi]>0));
+  const allDone = players.every((_,pi)=>HOLES.every((_,hi)=>scores[pi][hi]>0));
   const wa = document.getElementById('win-area');
   if (allDone && players.length) {
-    const w = ranked[0];
-    wa.innerHTML = `
-      <div class="win-card">
-        <div class="win-title">🏁 Game Complete</div>
-        <div class="win-name">${EMOJIS[w.pi]} ${w.name}</div>
-        <div class="win-score">${w.tot} sips · ${w.vp>0?'+':''}${w.vp} vs par · $${w.spend} spent</div>
-        <div class="win-msg">Everyone else shouts them a drink 🍻</div>
-      </div>`;
-  } else wa.innerHTML = '';
+    const w=ranked[0];
+    wa.innerHTML=`<div class="win-card">
+      <div class="win-label">🏁 Game Complete</div>
+      <div class="win-name">${EMOJIS[w.pi]} ${w.name}</div>
+      <div class="win-score">${w.tot} sips · ${w.vp>0?'+':''}${w.vp} vs par · $${w.spend} spent</div>
+      <div class="win-msg">Everyone else shouts them a drink 🍻</div>
+    </div>`;
+  } else wa.innerHTML='';
 }
 
-window.onload = () => { players = ['']; renderSetup(); };
+window.onload = () => { players=['']; renderSetup(); };
 </script>
 </body>
 </html>
